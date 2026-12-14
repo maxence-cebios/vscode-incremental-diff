@@ -122,6 +122,16 @@
         "icon": "$(clear-all)"
       },
       {
+        "command": "incrementalDiff.hideReviewed",
+        "title": "Hide Reviewed Files",
+        "category": "Incremental Diff"
+      },
+      {
+        "command": "incrementalDiff.showReviewed",
+        "title": "Show Reviewed Files",
+        "category": "Incremental Diff"
+      },
+      {
         "command": "incrementalDiff.viewAsTree",
         "title": "View as Tree",
         "category": "Incremental Diff",
@@ -260,6 +270,16 @@
           "when": "view == incrementalDiff.files && incrementalDiff.active"
         },
         {
+          "command": "incrementalDiff.hideReviewed",
+          "group": "2_changes@2",
+          "when": "view == incrementalDiff.files && !incrementalDiff.hideReviewed"
+        },
+        {
+          "command": "incrementalDiff.showReviewed",
+          "group": "2_changes@2",
+          "when": "view == incrementalDiff.files && incrementalDiff.hideReviewed"
+        },
+        {
           "command": "incrementalDiff.clearReviewed",
           "group": "3_state@1",
           "when": "view == incrementalDiff.files && incrementalDiff.active"
@@ -325,6 +345,11 @@
           ],
           "default": "tree",
           "description": "How the Changed Files view lists files."
+        },
+        "incrementalDiff.hideReviewed": {
+          "type": "boolean",
+          "default": false,
+          "description": "Hide reviewed files from the Changed Files view. Files changed since their review stay visible."
         },
         "incrementalDiff.openChangesSinceReview": {
           "type": "boolean",

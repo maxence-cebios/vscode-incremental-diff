@@ -61,7 +61,8 @@ export class FilesTreeProvider implements vscode.TreeDataProvider<TreeNode>, vsc
   }
 
   reload(): void {
-    this.roots = buildTree(this.controller.files, this.mode);
+    const hide = vscode.workspace.getConfiguration("incrementalDiff").get<boolean>("hideReviewed", false);
+    this.roots = buildTree(hide ? this.controller.files.filter(file => file.review !== "reviewed") : this.controller.files, this.mode);
     this.emitter.fire(undefined);
   }
 

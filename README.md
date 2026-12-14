@@ -43,7 +43,7 @@ The **Changed Files** view lists the changed files as a folder tree (single-chil
 
 - **Click a file** to open its diff. Added and deleted files are compared with an empty document.
 - **Tick a file's checkbox** to mark it reviewed. Tick a folder to mark every file below it; untick it to clear them all. A folder is ticked when all of its files are reviewed.
-- **Open All Changes** (title bar) opens every file in one multi-file diff editor. **Open Unreviewed Changes** (`…` menu) shows only files not yet reviewed.
+- **Open All Changes** (title bar) opens every file in one multi-file diff editor. **Open Unreviewed Changes** (`…` menu) shows only files not yet reviewed. **Hide Reviewed Files** / **Show Reviewed Files** (`…` menu) toggle `incrementalDiff.hideReviewed`.
 - **Mark Reviewed and Next** (✓ in the diff editor title) marks the focused file reviewed and, in a single-file diff, opens the next file to review. In the multi-file diff editor it marks the file whose editor has focus.
 - Right-click a file for **Open Full Diff**, **Open Changes Since Review**, and **Open File**.
 
@@ -79,6 +79,7 @@ File contents of commits and the index are opened through VS Code's built-in git
 | --- | --- | --- |
 | `incrementalDiff.baseBranch` | `""` | Base for **Open Branch Changes**, e.g. `origin/develop`. Empty detects it as described above. |
 | `incrementalDiff.viewMode` | `"tree"` | `tree` groups files by folder; `flat` lists them by path. |
+| `incrementalDiff.hideReviewed` | `false` | Hide reviewed files from the Changed Files view. Files changed since review stay visible. |
 | `incrementalDiff.openChangesSinceReview` | `true` | Clicking a file changed since review shows only the changes since the review. |
 | `incrementalDiff.autoRefresh` | `true` | Refresh on file saves and git state changes. |
 | `incrementalDiff.refreshDelay` | `500` | Milliseconds to wait after the last change before refreshing. |

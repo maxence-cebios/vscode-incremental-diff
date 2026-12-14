@@ -126,6 +126,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<Increm
         void setModeContext();
         tree.reload();
       }
+      if (event.affectsConfiguration("incrementalDiff.hideReviewed")) {
+        void setHideContext();
+        tree.reload();
+      }
     }),
 
     run("incrementalDiff.openDiff", async (input?: unknown) => {
@@ -190,10 +194,13 @@ export async function activate(context: vscode.ExtensionContext): Promise<Increm
       await vscode.window.showTextDocument(controller.uris(file).label);
     }),
     run("incrementalDiff.viewAsTree", () => setMode("tree")),
-    run("incrementalDiff.viewAsList", () => setMode("flat"))
+    run("incrementalDiff.viewAsList", () => setMode("flat")),
+    run("incrementalDiff.hideReviewed", () => setHideReviewed(true)),
+    run("incrementalDiff.showReviewed", () => setHideReviewed(false))
   );
 
   await setModeContext();
+  await setHideContext();
   await vscode.commands.executeCommand("setContext", "incrementalDiff.active", false);
   updateView();
 
@@ -210,6 +217,15 @@ export async function activate(context: vscode.ExtensionContext): Promise<Increm
 
 async function setMode(mode: "tree" | "flat"): Promise<void> {
   await vscode.workspace.getConfiguration("incrementalDiff").update("viewMode", mode, vscode.ConfigurationTarget.Global);
+}
+
+async function setHideReviewed(hide: boolean): Promise<void> {
+  await vscode.workspace.getConfiguration("incrementalDiff").update("hideReviewed", hide, vscode.ConfigurationTarget.Global);
+}
+
+async function setHideContext(): Promise<void> {
+  const hide = vscode.workspace.getConfiguration("incrementalDiff").get<boolean>("hideReviewed", false);
+  await vscode.commands.executeCommand("setContext", "incrementalDiff.hideReviewed", hide);
 }
 
 async function setModeContext(): Promise<void> {
